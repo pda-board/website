@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TU/e Postdoc Association//Website//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:winter-village-quizzmas-2026@pda-board.github.io
+SEQUENCE:0
+DTSTAMP:20261202T143131Z
+DTSTART:20261210T163000Z
+DTEND:20261210T190000Z
+SUMMARY:Winter Village Quizzmas
+LOCATION:Atlas Hall\, TU/e campus (WinTU/er Wonderland)\, Eindhoven
+DESCRIPTION:A Christmas pub quiz organised by Nexus\, the PhD Association\,
+  at WinTU/er Wonderland. Teams of up to five\, €10 per team\, 30 teams m
+ ax. Prize for the most festive outfit.\n\nRegister: https://www.ticketkant
+ oor.nl/shop/quizmas2026\n\nDetails: https://pda-tue.nl/events/winter-villa
+ ge-quizzmas-2026/
+URL:https://pda-tue.nl/events/winter-village-quizzmas-2026/
+END:VEVENT
+END:VCALENDAR
