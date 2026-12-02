@@ -43,7 +43,8 @@ function findAll(source: string, text: string): RegExpExecArray[] {
 }
 
 function format(text: string, kind: string, logo?: string): string {
-  const blocks = (text || "").replace(/\r/g, "").trim().split(/\n\s*\n/);
+  // \u200b: zero-width spaces copied from the form's help text.
+  const blocks = (text || "").replace(/[\r\u200b]/g, "").trim().split(/\n\s*\n/);
   const heads: string[] = [];
   const out: string[] = [];
   for (const block of blocks) {

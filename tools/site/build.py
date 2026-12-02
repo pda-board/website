@@ -377,7 +377,8 @@ def markdown(text: str, prefix: str) -> str:
     '- ' bullet lists, ![](url) pictures. A paragraph that starts with a picture shows it
     small, next to the text; a line of pictures alone shows them side by side."""
     out = []
-    for para in re.split(r"\n\s*\n", (text or "").strip()):
+    text = (text or "").replace("\u200b", "")  # zero-width spaces from the form's help text
+    for para in re.split(r"\n\s*\n", text.strip()):
         lines = [l.rstrip() for l in para.strip().split("\n") if l.strip()]
         while lines and lines[0].startswith("## "):
             out.append("<h3>%s</h3>" % inline(lines.pop(0)[3:].strip(), prefix))
