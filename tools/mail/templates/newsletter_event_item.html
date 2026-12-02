@@ -9,11 +9,15 @@
     event_summary      one or two sentences
     event_url          https://pda-tue.nl/events/<id>/
     event_link_label   "Details and registration" / "Details"
+  HTML token:
+    event_logo         "" or a <td> with the event logo (80 px), filled by the flow / pdamail
 -->
       <tr><td class="bd" style="padding:14px 0 14px 0; border-top:1px solid #E4E4E4;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>{{event_logo}}<td valign="top">
         <p class="t-link" style="margin:0 0 4px 0; font-family:Arial, Lato, Helvetica, sans-serif; font-size:12px; line-height:16px; letter-spacing:1px; text-transform:uppercase; font-weight:bold; color:#C72125;">{{event_date_short}} &middot; {{event_time}}</p>
         <p style="margin:0 0 4px 0; font-family:Arial, Lato, Helvetica, sans-serif; font-size:17px; line-height:24px; font-weight:bold;"><a class="t-navy" href="{{event_url}}" style="color:#0E2470; text-decoration:none;">{{event_title}}</a></p>
         <p class="t-muted" style="margin:0 0 6px 0; font-family:Arial, Lato, Helvetica, sans-serif; font-size:14px; line-height:20px; color:#636363;">{{event_location}}</p>
         <p class="t-ink" style="margin:0 0 6px 0; font-family:Arial, Lato, Helvetica, sans-serif; font-size:15px; line-height:22px; color:#1A1A1F;">{{event_summary}}</p>
         <p style="margin:0; font-family:Arial, Lato, Helvetica, sans-serif; font-size:14px; line-height:20px;"><a class="t-link" href="{{event_url}}" style="color:#C72125; font-weight:bold;">{{event_link_label}} &rarr;</a></p>
+        </td></tr></table>
       </td></tr>

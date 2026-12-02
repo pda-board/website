@@ -69,10 +69,11 @@ The Action also runs daily, so events move from Upcoming to Past on their own.
 | `date_label` | used when `start` is `null`: `"TBA Dec 2026"`, `"Dec 2021"`, `"15 Jun 2026"` |
 | `time_label` | optional text instead of the computed time, e.g. `"From 17:30"` |
 | `location`, `location_url` | |
-| `description` | longer text; blank lines separate paragraphs; `[text](url)` links |
+| `description` | longer text in the form format (see *Text format in emails and descriptions*): paragraphs, `[text](url)` links, `**bold**`, `## ` headings, `- ` lists, `![](url)` pictures |
 | `programme` | `[{"time": "17:30", "item": "Borrel"}]` |
 | `registration_url`, `registration_required`, `price` | Register buttons and "Free, but registration is mandatory." |
 | `image`, `flyer_pdf` | site-relative paths, e.g. `img/flyers/glow-walk-2026.jpg` (the image is also the link-preview picture) |
+| `logo` | optional https link or site-relative path: a small logo on the event page, next to the event in the newsletter, and at the top of the invite (the event form's *Logo* question) |
 | `external_url` | "Details on tue.nl" style link |
 | `featured` | `true`: this event drives the hero card and the spotlight while it is upcoming. Otherwise the next dated upcoming event does |
 | `past_cta` | `{"label": "About the award", "href": "#award"}`: button shown once the event is past (default: its event page) |
@@ -157,12 +158,26 @@ also needs the event to be on the website; anything else falls back to the selec
 get `[TEST]` in the subject and the approval title says who will receive it. Approvals cannot be reassigned
 and expire after 3 days (nothing is sent). The shared mailbox is always in To, so it also keeps a copy.
 
-**Pictures in emails.** Both emailing forms have an optional question "Picture … link to an image". If it
-holds an https:// link, the image appears in the email (newsletter: below the introduction; event invite:
-above the description), 536 px wide. Email programs only show images that are online, so put the file on
-the website first: upload it to `img/email/` in pda-board/website on GitHub (drag and drop, Commit) and use
-`https://pda-tue.nl/img/email/<file>` a minute later. Wide pictures (about 2:1, 1072 px wide) look best.
-To change the design of all emails instead, edit `tools/mail/templates/` and update the Templates sheet
+**Text format in emails and descriptions.** The long text questions (newsletter introduction and news,
+event *More details*) understand a small format, explained under each question:
+blank line = new paragraph; `[link text](https://...)` = a link (bare https:// addresses become links too);
+`**bold**`; a line `## Title` starts a section (two or more sections in the news get a table of contents);
+lines starting with `- ` make a list; `![](https://....png)` is a picture: alone in a paragraph it is full
+width, several on one line make a row of small logos, and at the start of a paragraph with text after it it
+sits small on the left of the text (a company logo next to its item). The event form's *Logo* question adds
+the event's logo to the invite, the event page and, through `events/upcoming.xml`, to the event in the
+newsletter. The newsletter's *Picture* question still puts one wide picture below the introduction.
+Email programs only show images that are online, so put files on the website first: upload them to
+`img/email/` in pda-board/website on GitHub (drag and drop, Commit) and use
+`https://pda-tue.nl/img/email/<file>` a minute later.
+
+The emails are built by the Office Script **PDA email text** (Excel > Automate, in `PDA contacts.xlsx`;
+saved in the maintainer's OneDrive under Documents/Office Scripts). The flows call it with the Excel action
+*Run script* (steps *Format intro*, *Format news* and *Format description*), so newsletter and invite text
+never leaves Microsoft 365. A copy lives in `tools/office-scripts/PDA email text.ts`; if you change one, change
+the other (the website's `markdown()` in `tools/site/build.py` reads the same format). A new maintainer opens
+the script once and uses *Make a copy* (or shares it), then re-selects it in the three *Run script* steps.
+To change the design of all emails, edit `tools/mail/templates/` and update the Templates sheet
 (`python3 tools/mail/flow_templates.py --print`, paste the Html cell online).
 
 **When something goes wrong.** Publishing errors are posted as a comment on the `[event-inbox]` issue.
@@ -176,7 +191,8 @@ the change form. If a flow run fails half-way through a mass email, do not resub
 1. Add the successor as co-owner of the five flows (New event, Newsletter, Change or cancel, New member,
    Website errors to maintainer) and change the To address of the last one.
 2. Give them Send As / Full Access on `postdoc_association@tue.nl`.
-3. Re-create every connection (Forms, Excel, Approvals, Teams, Outlook, RSS) under their account and re-test.
+3. Re-create every connection (Forms, Excel, Approvals, Teams, Outlook, RSS) under their account, give them
+   the Office Script *PDA email text* (see *Text format*) and re-test.
 4. Hand over the pda-board GitHub password and 2FA recovery codes; its password reset goes to the shared mailbox.
 5. The inbox reply address is stored in the New event and Change flows (Send an HTTP request body); if the
    `[event-inbox]` issue is ever re-created, update both.

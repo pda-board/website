@@ -284,6 +284,10 @@ def load_template(name, kind):
     return t
 
 
+# Tokens that already hold HTML although their name does not end in _html (kept short for the flows).
+RAW_TOKENS = {"event_logo"}
+
+
 def fill(name, kind, tokens):
     """Plain string replacement, as Power Automate would do it.
 
@@ -298,7 +302,7 @@ def fill(name, kind, tokens):
             missing.append(key)
             return m.group(0)
         val = "" if tokens[key] is None else str(tokens[key])
-        if kind == "html" and not key.endswith("_html"):
+        if kind == "html" and not key.endswith("_html") and key not in RAW_TOKENS:
             val = html.escape(val, quote=True)
         return val
 
@@ -355,8 +359,17 @@ def event_tokens(ev, cfg):
         "registration_note": note,
         "reminder_note": reminder,
         "event_link_label": "Details and registration" if reg else "Details",
+        "event_logo": logo_cell(abs_url(cfg, ev.get("logo"))),
         "unsubscribe_url": unsubscribe_url(cfg),
     }
+
+
+def logo_cell(url):
+    """The logo column of a newsletter event item (same HTML as the Newsletter flow's Select)."""
+    if not url or not url.startswith("https://"):
+        return ""
+    return ('<td width="80" valign="top" style="padding:4px 16px 0 0;"><img src="%s" alt="" width="80" '
+            'style="display:block; width:80px; height:auto; border:0;"></td>' % html.escape(url, quote=True))
 
 
 def programme_parts(ev):
