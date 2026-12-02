@@ -49,13 +49,13 @@ CHIP_CLASS = {"social": "type-social", "career": "type-career", "workshop": "typ
 # Field order of the schema (also used by ingest_issue.py to fill defaults).
 FIELDS = ["id", "title", "type", "tags", "start", "end", "date_label", "time_label",
           "location", "location_url", "summary", "description", "programme",
-          "registration_url", "registration_required", "price", "image", "flyer_pdf",
-          "external_url", "featured", "past_cta", "published", "cancelled", "sequence"]
+          "registration_url", "registration_required", "price", "image", "logo",
+          "flyer_pdf", "external_url", "featured", "past_cta", "published", "cancelled", "sequence"]
 REQUIRED = ["id", "title", "type", "summary"]
 DEFAULTS = {"tags": [], "start": None, "end": None, "date_label": None, "time_label": None,
             "location": "", "location_url": None, "description": "", "programme": [],
             "registration_url": None, "registration_required": False, "price": None,
-            "image": None, "flyer_pdf": None, "external_url": None, "featured": False,
+            "image": None, "logo": None, "flyer_pdf": None, "external_url": None, "featured": False,
             "past_cta": None, "published": True, "cancelled": False, "sequence": 0}
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -187,8 +187,8 @@ def validate(events) -> list:
             elif not parse_label(label):
                 errors.append("%s: 'date_label' %r must look like 'TBA Dec 2026', 'Dec 2021', '15 Jun 2026' or '2027'"
                               % (where, label))
-        for key in ("time_label", "location_url", "registration_url", "price", "image", "flyer_pdf",
-                    "external_url", "description", "location"):
+        for key in ("time_label", "location_url", "registration_url", "price", "image", "logo",
+                    "flyer_pdf", "external_url", "description", "location"):
             v = ev.get(key)
             if v is not None and not isinstance(v, str):
                 errors.append("%s: '%s' must be a string or null" % (where, key))
@@ -196,7 +196,7 @@ def validate(events) -> list:
             v = ev.get(key)
             if isinstance(v, str) and v and not (safe_url(v) and re.match(r"(?i)^(https?://|mailto:)", v)):
                 errors.append("%s: '%s' must be an absolute http(s) or mailto link" % (where, key))
-        for key in ("image", "flyer_pdf"):
+        for key in ("image", "logo", "flyer_pdf"):
             v = ev.get(key)
             if isinstance(v, str) and v:
                 if SCHEME_RE.match(v):
@@ -347,23 +347,57 @@ def host_label(url: str) -> str:
     return host[4:] if host.startswith("www.") else host
 
 
+IMG_RE = re.compile(r"!\[([^\]\n]*)\]\(([^()\s]+)\)")
+BARE_URL_RE = re.compile(r"(?<![\w(\"'=/])(https?://[^\s<>()\[\]]+[^\s<>()\[\].,;:!?'\"])")
+
+
+def inline(text: str, prefix: str) -> str:
+    """[text](url) links, bare https:// links and **bold**; everything else escaped."""
+    parts, pos = [], 0
+    for m in LINK_RE.finditer(text):
+        parts.append(bare_links(text[pos:m.start()]))
+        label, url = m.group(1), m.group(2)
+        parts.append('<a href="%s">%s</a>' % (esc(href(prefix, url)), esc(label)) if safe_url(url) else esc(label))
+        pos = m.end()
+    parts.append(bare_links(text[pos:]))
+    return re.sub(r"\*\*(\S(?:.*?\S)?)\*\*", r"<strong>\1</strong>", "".join(parts))
+
+
+def bare_links(text: str) -> str:
+    out, pos = [], 0
+    for m in BARE_URL_RE.finditer(text):
+        out += [esc(text[pos:m.start()]), '<a href="%s">%s</a>' % (esc(m.group(1)), esc(m.group(1)))]
+        pos = m.end()
+    return "".join(out) + esc(text[pos:])
+
+
 def markdown(text: str, prefix: str) -> str:
-    """Paragraphs separated by blank lines, [text](url) links, nothing else."""
+    """The text format the forms explain (same as the Office Script that builds the emails):
+    blank line = new paragraph, [text](url) links, bare links, **bold**, '## ' headings,
+    '- ' bullet lists, ![](url) pictures. A paragraph that starts with a picture shows it
+    small, next to the text; a line of pictures alone shows them side by side."""
     out = []
     for para in re.split(r"\n\s*\n", (text or "").strip()):
-        if not para.strip():
+        lines = [l.rstrip() for l in para.strip().split("\n") if l.strip()]
+        while lines and lines[0].startswith("## "):
+            out.append("<h3>%s</h3>" % inline(lines.pop(0)[3:].strip(), prefix))
+        if not lines:
             continue
-        parts, pos = [], 0
-        for m in LINK_RE.finditer(para):
-            parts.append(esc(para[pos:m.start()]))
-            label, url = m.group(1), m.group(2)
-            if not safe_url(url):
-                parts.append(esc(label))
-            else:
-                parts.append('<a href="%s">%s</a>' % (esc(href(prefix, url)), esc(label)))
-            pos = m.end()
-        parts.append(esc(para[pos:]))
-        out.append("<p>%s</p>" % "".join(parts).strip().replace("\n", "<br>\n"))
+        if all(l.lstrip().startswith("- ") for l in lines):
+            out.append("<ul>%s</ul>" % "".join("<li>%s</li>" % inline(l.lstrip()[2:], prefix) for l in lines))
+            continue
+        body = "\n".join(lines)
+        imgs = [(m.group(2), m.group(1)) for m in IMG_RE.finditer(body) if safe_url(m.group(2))]
+        rest = IMG_RE.sub("", body).strip()
+        tag = lambda u, a, c: '<img class="%s" src="%s" alt="%s" loading="lazy">' % (c, esc(href(prefix, u)), esc(a))
+        if imgs and not rest:
+            cls = "md-img" if len(imgs) == 1 else "md-img md-img-row"
+            out.append('<p class="md-pics">%s</p>' % "".join(tag(u, a, cls) for u, a in imgs))
+        elif imgs and IMG_RE.match(body):
+            out.append('<div class="md-media">%s<p>%s</p></div>'
+                       % (tag(imgs[0][0], imgs[0][1], "md-logo"), inline(rest, prefix).replace("\n", "<br>\n")))
+        else:
+            out.append("<p>%s</p>" % inline(IMG_RE.sub("", body).strip(), prefix).replace("\n", "<br>\n"))
     return "\n".join(out)
 
 
@@ -821,11 +855,13 @@ def event_page(e: Event) -> str:
     m = ['    <div class="event-main">',
          '      <a class="back-link" href="../">← All events</a>',
          '      <span class="eyebrow">%s · %s</span>' % (esc(TYPE_LABEL[e["type"]]), "Cancelled" if e.cancelled else ("Upcoming event" if e.upcoming else "Past event")),
+         ('      <img class="event-logo" src="%s" alt="">' % esc(href(P, e["logo"]))) if e["logo"] else None,
          '      <h1 id="eventTitle">%s</h1>' % esc(e["title"]),
          '      <p class="lede">%s</p>' % esc(e["summary"]),
          '      %s' % chips(e),
          '      <dl class="event-facts">',
          '        <div><dt>When</dt><dd>%s</dd></div>' % esc(e.date_text(long=True))]
+    m = [x for x in m if x is not None]
     if e.time_text():
         m.append('        <div><dt>Time</dt><dd>%s</dd></div>' % esc(e.time_text()))
     if e["location"]:
@@ -1017,7 +1053,8 @@ def write_if_changed(path: Path, content: str, changed: list, newline: str = "\n
 def upcoming_feed(upcoming) -> str:
     """RSS of the upcoming events that are online and not cancelled. The newsletter flow
     reads it (RSS connector), so the newsletter always matches the website. Each item has
-    exactly four categories, in this order: date, time, place, "registration"/"details"."""
+    exactly five categories, in this order: date, time, place, "registration"/"details",
+    and the logo (an https link, or "no-logo")."""
     x = lambda s: html.escape(str(s), quote=False)
     L = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0"><channel>',
          "<title>TU/e Postdoc Association: upcoming events</title>",
@@ -1028,7 +1065,8 @@ def upcoming_feed(upcoming) -> str:
             continue
         reg = e["registration_required"] and e["registration_url"]
         cats = [e.date_text(), e.time_text() or "Time to be announced",
-                e["location"] or "Place to be announced", "registration" if reg else "details"]
+                e["location"] or "Place to be announced", "registration" if reg else "details",
+                (e["logo"] if SCHEME_RE.match(e["logo"]) else SITE + e["logo"]) if e["logo"] else "no-logo"]
         L += ["<item>", "<title>%s</title>" % x(e["title"]), "<link>%s</link>" % e.url,
               '<guid isPermaLink="true">%s</guid>' % e.url,
               "<description>%s</description>" % x(e["summary"]),

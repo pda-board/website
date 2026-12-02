@@ -469,6 +469,14 @@ p { margin: 0; }
 .back-link { font-family: var(--font-display); font-weight: 700; text-decoration: none; font-size: .95rem; }
 .back-link:hover { text-decoration: underline; }
 .event-main h1 { font-size: var(--step-4); letter-spacing: -0.02em; }
+.event-logo { max-width: 160px; max-height: 80px; width: auto; height: auto; object-fit: contain; }
+.prose h3 { font-size: var(--step-1); margin-top: 1.5em; }
+.prose ul { padding-left: 1.25em; }
+.md-pics { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.md-img { max-width: 100%; height: auto; }
+.md-img-row { max-width: 140px; max-height: 80px; object-fit: contain; }
+.md-media { display: flex; gap: 1rem; align-items: flex-start; }
+.md-logo { flex: 0 0 auto; max-width: 100px; max-height: 100px; object-fit: contain; }
 .event-facts { margin: .25rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .75rem; }
 .event-facts div { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: .85rem 1rem; }
 .event-facts dt { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }

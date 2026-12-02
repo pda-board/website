@@ -183,7 +183,7 @@ def clock(value):
     return "%02d:%s" % (int(m.group(1)), m.group(2))
 
 
-UPDATABLE = ("location", "registration_url", "price", "summary", "description")
+UPDATABLE = ("location", "registration_url", "price", "summary", "description", "logo")
 
 
 def new_times(target: dict, date, t_start, t_end) -> dict:
