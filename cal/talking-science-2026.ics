@@ -5,8 +5,8 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:talking-science-2026@pda-board.github.io
-SEQUENCE:1
-DTSTAMP:20261124T170306Z
+SEQUENCE:2
+DTSTAMP:20261204T122855Z
 DTSTART:20261211T130000Z
 DTEND:20261211T150000Z
 SUMMARY:Talking Science 2026
@@ -14,8 +14,10 @@ LOCATION:Atlas 0.710\, TU/e campus\, Eindhoven
 DESCRIPTION:Thirteen PhD\, EngD and postdoc researchers pitch their own res
  earch in three minutes. Jury prizes of €750 and €500\, plus a €500 a
  udience prize. Organised by the TU/e Communication Expertise Center as par
- t of WinTU/er Wonderland.\n\nDetails: https://pda-tue.nl/events/talking-sc
- ience-2026/
+ t of WinTU/er Wonderland.\n\nRegister: https://forms.cloud.microsoft/Pages
+ /ResponsePage.aspx?id=R_J9zM5gD0qddXBM9g78ZFRXJx6nkr9LhC8I9VZmKy1UOUZJUkxa
+ VjgzRzNIUEhOOFAyTjkzTURZNC4u\n\nDetails: https://pda-tue.nl/events/talking
+ -science-2026/
 URL:https://pda-tue.nl/events/talking-science-2026/
 END:VEVENT
 END:VCALENDAR
