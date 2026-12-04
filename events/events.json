@@ -78,8 +78,8 @@
     "time_label": "17:30 – 20:00",
     "location": "Atlas Hall, TU/e campus (WinTU/er Wonderland)",
     "location_url": null,
-    "summary": "A Christmas pub quiz organised by Nexus, the PhD Association, at WinTU/er Wonderland. Teams of up to five, €10 per team, 30 teams max. Prizes for the top teams and a special prize for the team with the most flair.",
-    "description": "A Christmas pub quiz organised by Nexus, the PhD Association, in Atlas Hall as part of WinTU/er Wonderland.\n\nTeams of up to five people. A ticket is €10 per team and there is room for 30 teams, so book early. There are prizes for the top teams and a special prize for the team that shows the most flair, so dressing up is encouraged.\n\n[Get your tickets on Ticketkantoor](https://www.ticketkantoor.nl/shop/quizmas2026)",
+    "summary": "A Christmas pub quiz at WinTU/er Wonderland, co-organised by the PDA and Nexus, the PhD Association. Teams of up to five, 30 teams max. Two teams are reserved for postdocs, no ticket needed.",
+    "description": "A Christmas pub quiz in Atlas Hall as part of WinTU/er Wonderland, co-organised by the PDA and Nexus, the PhD Association.\n\nTeams of up to five people, €10 per team, and there is room for 30 teams. There are prizes for the top teams and a special prize for the team that shows the most flair, so dressing up is encouraged (not required).\n\n**Postdocs:** we have reserved two teams of five for you, and you don't need to buy a ticket. No team yet? Email [postdoc_association@tue.nl](mailto:postdoc_association@tue.nl) and we'll put you in one.\n\nBringing your own team? [Get your tickets on Ticketkantoor](https://www.ticketkantoor.nl/shop/quizmas2026)",
     "programme": [],
     "registration_url": "https://www.ticketkantoor.nl/shop/quizmas2026",
     "registration_required": false,
@@ -90,7 +90,34 @@
     "featured": false,
     "past_cta": null,
     "published": true,
-    "sequence": 1
+    "sequence": 2
+  },
+  {
+    "id": "pizza-lasertag-2027",
+    "title": "Pizza & Lasertag Night",
+    "type": "social",
+    "tags": [
+      "Social"
+    ],
+    "start": null,
+    "end": null,
+    "date_label": "29 Jan 2027",
+    "time_label": null,
+    "location": "To be announced",
+    "location_url": null,
+    "summary": "Pizza, lasers and stress relief to start the year. Time, place and registration will follow.",
+    "description": "Built-up frustrations? Need to get away from it all for some fun? Or just want to let your competitive side loose for an evening? Start the year with a pizza and lasertag night with fellow postdocs.\n\nTime, place and registration will follow: members get the invitation by email.",
+    "programme": [],
+    "registration_url": null,
+    "registration_required": false,
+    "price": null,
+    "image": null,
+    "flyer_pdf": null,
+    "external_url": null,
+    "featured": false,
+    "past_cta": null,
+    "published": true,
+    "sequence": 0
   },
   {
     "id": "best-paper-award-2026",
