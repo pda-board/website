@@ -161,7 +161,7 @@ and expire after 3 days (nothing is sent). The shared mailbox is always in To, s
 **Text format in emails and descriptions.** The long text questions (newsletter introduction and news,
 event *More details*) understand a small format, explained under each question:
 blank line = new paragraph; `[link text](https://...)` = a link (bare https:// addresses become links too);
-`**bold**`; a line `## Title` starts a section (two or more sections in the news get a table of contents);
+`**bold**`; a line `## Title` starts a section;
 lines starting with `- ` make a list; `![](https://....png)` is a picture: alone in a paragraph it is full
 width, several on one line make a row of small logos, and at the start of a paragraph with text after it it
 sits small on the left of the text (a company logo next to its item). The event form's *Logo* question adds

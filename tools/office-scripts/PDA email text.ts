@@ -9,7 +9,7 @@
  *   blank line            new paragraph (a single Enter is a line break)
  *   [text](https://...)   a link on "text"; a bare https:// address also becomes a link
  *   **bold**              bold
- *   ## Heading            a section heading (2 or more in the news make a table of contents)
+ *   ## Heading            a section heading
  *   - item                bullet list (every line of the paragraph starts with "- ")
  *   ![](https://...png)   a picture. Alone in a paragraph: full width. Several on one line:
  *                         small, side by side. At the start of a paragraph with text after it:
@@ -87,15 +87,9 @@ function format(text: string, kind: string, logo?: string): string {
   }
   if (kind !== "news") return html;
   if (!html) return "";
-  let toc = "";
-  if (heads.length >= 2) {
-    toc = '<p class="t-ink" style="' + P_STYLE.replace("0 0 16px 0", "0 0 4px 0") + '"><strong>In this newsletter</strong></p>' +
-      '<ul style="margin:0 0 20px 0; padding-left:22px;">' +
-      heads.map((h) => '<li class="t-ink" style="' + P_STYLE.replace("0 0 16px 0", "0 0 4px 0") + '">' + h + "</li>").join("") + "</ul>";
-  }
   const title = heads.length ? "" : '<h2 class="t-navy" style="' + H2_STYLE.replace("8px 0 10px 0", "0 0 10px 0") + '">News</h2>';
   return '<tr><td class="bg-card px" bgcolor="#FFFFFF" style="background-color:#FFFFFF; padding:16px 32px 8px 32px;">' +
-    title + toc + html + "</td></tr>";
+    title + html + "</td></tr>";
 }
 
 function para(text: string): string {
