@@ -5,16 +5,17 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:winter-village-quizzmas-2026@pda-board.github.io
-SEQUENCE:2
-DTSTAMP:20261204T141707Z
+SEQUENCE:4
+DTSTAMP:20261207T145119Z
 DTSTART:20261210T163000Z
 DTEND:20261210T190000Z
 SUMMARY:Winter Village Quizzmas
 LOCATION:Atlas Hall\, TU/e campus (WinTU/er Wonderland)\, Eindhoven
 DESCRIPTION:A Christmas pub quiz at WinTU/er Wonderland\, co-organised by t
- he PDA and Nexus\, the PhD Association. Teams of up to five\, 30 teams max
- . Two teams are reserved for postdocs\, no ticket needed.\n\nRegister: htt
- ps://www.ticketkantoor.nl/shop/quizmas2026\n\nDetails: https://pda-tue.nl/
+ he PDA and Nexus\, the PhD Association. Postdocs can join a PDA team for f
+ ree: sign up by Thursday 12:00.\n\nRegister: https://forms.cloud.microsoft
+ /Pages/ResponsePage.aspx?id=R_J9zM5gD0qddXBM9g78ZFnQ-alTKNlCldmYCkWmcS9UN1
+ hXNFJTUE5BVFdJUzJFSElJUTNOTFRDRiQlQCN0PWcu\n\nDetails: https://pda-tue.nl/
  events/winter-village-quizzmas-2026/
 URL:https://pda-tue.nl/events/winter-village-quizzmas-2026/
 END:VEVENT
